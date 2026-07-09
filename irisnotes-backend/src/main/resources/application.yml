@@ -10,14 +10,15 @@ spring:
   # 敏感/独立配置拆分引入
   config:
     import:
+      - classpath:application-secret.properties
       - classpath:application-email.yml
       - classpath:application-file.yml
 
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://127.0.0.1:3306/irisnotes?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
+    username: ${secret.datasource.username}
+    password: ${secret.datasource.password}
 
   data:
     redis:
@@ -35,7 +36,7 @@ mybatis:
 # 自定义配置
 irisnotes:
   jwt:
-    secret: ${JWT_SECRET:change-me-to-a-long-random-secret-key-at-least-32-bytes}
+    secret: ${secret.jwt.secret}
     expire-minutes: 120
   mail:
     code-expire-minutes: 5

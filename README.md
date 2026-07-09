@@ -41,11 +41,11 @@ irisnotes/
 前置：JDK 21、MySQL、Redis。
 
 1. 建库并导入表结构：`irisnotes-backend/doc/schema.sql`
-2. 配置敏感项（数据库密码、JWT secret）通过环境变量注入：
-   ```
-   DB_USERNAME=root
-   DB_PASSWORD=你的密码
-   JWT_SECRET=一段足够长的随机密钥
+2. 配置敏感项：复制 `src/main/resources/application-secret.properties.template` 为 `application-secret.properties`，填入数据库账号密码与 JWT 密钥（该文件已被 gitignore 排除）：
+   ```properties
+   secret.datasource.username=root
+   secret.datasource.password=你的数据库密码
+   secret.jwt.secret=一段足够长的随机密钥
    ```
 3. 创建 `src/main/resources/application-email.yml` 配置邮箱（该文件已被 gitignore，用于发送注册验证码）
 4. 启动：
@@ -74,5 +74,5 @@ npm run dev
 
 ## 说明
 
-- `application.yml` 中的敏感项已改为环境变量占位，请勿提交真实密钥。
+- 敏感项（DB 密码、JWT 密钥）放在 `application-secret.properties`（已被 gitignore 忽略），仓库仅提供 `.template` 模板，请勿提交真实密钥。
 - `irisnotes-backend/data/` 为运行时数据（上传文件、博客正文），已被 gitignore 忽略。
