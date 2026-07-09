@@ -1,0 +1,52 @@
+:root {
+  --color-primary: #409eff;
+  --color-primary-hover: #66b1ff;
+  --color-text-primary: #303133;
+  --color-text-secondary: #909399;
+  --color-text-placeholder: #c0c4cc;
+  --color-bg: #ffffff;
+  --color-bg-header: #ffffff;
+  --color-bg-page: #f5f7fa;
+  --color-bg-card: #ffffff;
+  --color-border: #e4e7ed;
+  --color-shadow: rgba(0, 0, 0, 0.06);
+  --radius-base: 8px;
+  --radius-lg: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container--narrow {
+  max-width: 860px;
+}

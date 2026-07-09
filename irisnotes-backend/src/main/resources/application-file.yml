@@ -1,0 +1,21 @@
+# =============================================================
+# 文件上传 / 静态资源配置
+# 由 application.yml 通过 spring.config.import 引入
+# =============================================================
+spring:
+  servlet:
+    multipart:
+      # 单文件 / 单请求上限（框架层，超出直接 413）
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+irisnotes:
+  file:
+    # 静态资源存储根目录（上传文件落地位置）
+    upload-dir: ./data/upload
+    # 对外访问 URL 前缀（映射为静态资源路径，公开可访问）
+    url-prefix: /static
+    # 允许的文件扩展名（逗号分隔，小写）
+    allowed-ext: jpg,jpeg,png,gif,webp
+    # 业务层单文件大小上限（字节），5MB
+    max-size: 5242880

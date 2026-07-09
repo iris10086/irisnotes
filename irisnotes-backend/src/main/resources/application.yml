@@ -1,0 +1,49 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: irisnotes-backend
+
+  # 敏感/独立配置拆分引入
+  config:
+    import:
+      - classpath:application-email.yml
+      - classpath:application-file.yml
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/irisnotes?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      timeout: 3000ms
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: mom.yhh.irisnotes.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 自定义配置
+irisnotes:
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-long-random-secret-key-at-least-32-bytes}
+    expire-minutes: 120
+  mail:
+    code-expire-minutes: 5
+    code-limit-seconds: 60
+  storage:
+    # 一期本地文件存储：markdown 正文根目录
+    local-root: ./data/blog
+
+logging:
+  level:
+    mom.yhh.irisnotes.mapper: debug

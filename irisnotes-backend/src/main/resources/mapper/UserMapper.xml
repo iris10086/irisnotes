@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mom.yhh.irisnotes.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="mom.yhh.irisnotes.entity.User">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="nickname" property="nickname"/>
+        <result column="password" property="password"/>
+        <result column="avatar" property="avatar"/>
+        <result column="email" property="email"/>
+        <result column="status" property="status"/>
+        <result column="last_login_time" property="lastLoginTime"/>
+        <result column="last_login_ip" property="lastLoginIp"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="deleted" property="deleted"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, username, nickname, password, avatar, email, status,
+        last_login_time, last_login_ip, create_time, update_time, deleted
+    </sql>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM t_user
+        WHERE id = #{id} AND deleted = 0
+    </select>
+
+    <select id="selectByUsername" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM t_user
+        WHERE username = #{username} AND deleted = 0
+    </select>
+
+    <select id="selectByEmail" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM t_user
+        WHERE email = #{email} AND deleted = 0
+    </select>
+
+    <select id="countByUsername" resultType="int">
+        SELECT COUNT(*)
+        FROM t_user
+        WHERE username = #{username} AND deleted = 0
+    </select>
+
+    <select id="countByEmail" resultType="int">
+        SELECT COUNT(*)
+        FROM t_user
+        WHERE email = #{email} AND deleted = 0
+    </select>
+
+    <insert id="insert" parameterType="mom.yhh.irisnotes.entity.User"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_user
+            (username, nickname, password, avatar, email, status,
+             last_login_time, last_login_ip, create_time, update_time, deleted)
+        VALUES
+            (#{username}, #{nickname}, #{password}, #{avatar}, #{email}, #{status},
+             #{lastLoginTime}, #{lastLoginIp}, #{createTime}, #{updateTime}, #{deleted})
+    </insert>
+
+    <update id="updateSelective" parameterType="mom.yhh.irisnotes.entity.User">
+        UPDATE t_user
+        <set>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="password != null">password = #{password},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <update id="updateLastLogin">
+        UPDATE t_user
+        SET last_login_time = #{lastLoginTime},
+            last_login_ip = #{lastLoginIp}
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <update id="logicDelete">
+        UPDATE t_user
+        SET deleted = 1,
+            update_time = #{updateTime}
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+</mapper>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mom.yhh.irisnotes.mapper.BlogMapper">
+
+    <resultMap id="BaseResultMap" type="mom.yhh.irisnotes.entity.Blog">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="summary" property="summary"/>
+        <result column="content_path" property="contentPath"/>
+        <result column="cover" property="cover"/>
+        <result column="author_id" property="authorId"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="like_count" property="likeCount"/>
+        <result column="collect_count" property="collectCount"/>
+        <result column="is_public" property="isPublic"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="deleted" property="deleted"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, title, summary, content_path, cover, author_id, category_id,
+        view_count, like_count, collect_count, is_public, status,
+        create_time, update_time, deleted
+    </sql>
+
+    <insert id="insert" parameterType="mom.yhh.irisnotes.entity.Blog"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_blog
+            (title, summary, content_path, cover, author_id, category_id,
+             view_count, like_count, collect_count, is_public, status,
+             create_time, update_time, deleted)
+        VALUES
+            (#{title}, #{summary}, #{contentPath}, #{cover}, #{authorId}, #{categoryId},
+             #{viewCount}, #{likeCount}, #{collectCount}, #{isPublic}, #{status},
+             #{createTime}, #{updateTime}, #{deleted})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM t_blog
+        WHERE id = #{id} AND deleted = 0
+    </select>
+
+    <update id="updateSelective" parameterType="mom.yhh.irisnotes.entity.Blog">
+        UPDATE t_blog
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="summary != null">summary = #{summary},</if>
+            <if test="cover != null">cover = #{cover},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id} AND author_id = #{authorId} AND deleted = 0
+    </update>
+
+    <update id="updateVisibility">
+        UPDATE t_blog
+        SET is_public = #{isPublic},
+            update_time = #{updateTime}
+        WHERE id = #{id} AND author_id = #{authorId} AND deleted = 0
+    </update>
+
+    <update id="updateStatus">
+        UPDATE t_blog
+        SET status = #{status},
+            update_time = #{updateTime}
+        WHERE id = #{id} AND author_id = #{authorId} AND deleted = 0
+    </update>
+
+    <update id="logicDelete">
+        UPDATE t_blog
+        SET deleted = 1,
+            update_time = #{updateTime}
+        WHERE id = #{id} AND author_id = #{authorId} AND deleted = 0
+    </update>
+
+    <update id="incrementViewCount">
+        UPDATE t_blog
+        SET view_count = view_count + 1
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <select id="selectRecent" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM t_blog
+        WHERE deleted = 0 AND status = 1 AND is_public = 1
+        ORDER BY create_time DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="countByAuthor" resultType="long">
+        SELECT COUNT(*)
+        FROM t_blog
+        WHERE deleted = 0 AND author_id = #{authorId}
+        <if test="publicOnly">
+            AND status = 1 AND is_public = 1
+        </if>
+    </select>
+
+    <select id="selectByAuthor" resultMap="BaseResultMap">
+        SELECT <include refid="BaseColumns"/>
+        FROM t_blog
+        WHERE deleted = 0 AND author_id = #{authorId}
+        <if test="publicOnly">
+            AND status = 1 AND is_public = 1
+        </if>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+</mapper>
