@@ -1,0 +1,30 @@
+# =============================================================
+# 邮箱配置（163 邮箱）- 敏感值来自 application-secret.properties，本文件可提交
+# 由 application.yml 通过 spring.config.import 引入
+#
+# 163 授权码：登录网页版163邮箱 -> 设置 -> POP3/SMTP/IMAP -> 开启服务后获取授权码
+# password 填「授权码」，不是邮箱登录密码（配置在 application-secret.properties）
+# =============================================================
+spring:
+  mail:
+    host: smtp.163.com
+    port: 465
+    # 你的 163 邮箱完整地址，例如 xxx@163.com
+    username: ${secret.mail.username}
+    # 163 授权码（IMAP/SMTP 授权码）
+    password: ${secret.mail.password}
+    protocol: smtp
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          socketFactory:
+            class: javax.net.ssl.SSLSocketFactory
+
+# 发件人展示地址（一般与 username 一致）
+irisnotes:
+  mail:
+    from: ${secret.mail.from}

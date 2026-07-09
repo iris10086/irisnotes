@@ -39,9 +39,7 @@ build/
 .DS_Store
 
 ### Secrets ###
-# 邮箱授权码等敏感配置，勿提交
-src/main/resources/application-email.yml
-# 数据库密码 / JWT 密钥等敏感配置，勿提交（保留 .template）
+# 数据库密码 / JWT 密钥 / 邮箱授权码等敏感配置，勿提交（保留 .template）
 src/main/resources/application-secret.properties
 
 ### Runtime data ###
